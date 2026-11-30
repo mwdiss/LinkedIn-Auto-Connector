@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Smart Connector",
+  "version": "1.0.0",
+  "description": "On LinkedIn My Network > Grow: opens 'People you may know based on your recent activity' and sends connection requests only to people whose headline matches your keywords (max 55).",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.linkedin.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LinkedIn Smart Connector"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

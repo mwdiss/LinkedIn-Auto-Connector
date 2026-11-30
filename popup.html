@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: dark; }
+  body { width: 340px; margin: 0; padding: 14px; background: #14161a; color: #e8e8e8;
+         font: 13px/1.45 system-ui, "Segoe UI", sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  small { color: #9aa0a6; font-weight: 400; }
+  textarea, input[type=text], input[type=number] {
+    width: 100%; box-sizing: border-box; padding: 7px 8px; background: #1f2329; color: #fff;
+    border: 1px solid #3a3f47; border-radius: 6px; font: inherit; }
+  textarea { height: 54px; resize: vertical; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  button { flex: 1; padding: 9px; border: 0; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+  #start { background: #0a66c2; color: #fff; }
+  #stop  { background: #3a3f47; color: #fff; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .check { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 400; }
+  #stats { margin-top: 12px; padding: 8px; background: #1f2329; border-radius: 6px; }
+  #status { font-weight: 700; }
+  #log { margin-top: 8px; height: 120px; overflow: auto; background: #0e1013; border-radius: 6px;
+         padding: 6px; font: 11px/1.4 Consolas, monospace; white-space: pre-wrap; }
+  .warn { margin-top: 10px; color: #f0b429; font-size: 11px; }
+  #msg { margin-top: 8px; color: #ff6b6b; min-height: 1em; }
+</style>
+</head>
+<body>
+  <h1>LinkedIn Smart Connector</h1>
+
+  <label for="keywords">Keywords <small>(comma-separated, matched against the headline)</small></label>
+  <textarea id="keywords"></textarea>
+
+  <label for="exclude">Exclude <small>(skip headlines containing these)</small></label>
+  <input type="text" id="exclude">
+
+  <label for="limit">Max connection requests <small>(hard cap 55)</small></label>
+  <input type="number" id="limit" min="1" max="55">
+
+  <label class="check"><input type="checkbox" id="dry"> Preview only (highlight matches, don't connect)</label>
+
+  <div class="row">
+    <button id="start">Start connecting</button>
+    <button id="stop">Stop</button>
+  </div>
+  <div id="msg"></div>
+
+  <div id="stats">
+    <div>Status: <span id="status">idle</span></div>
+    <div id="counts">Sent 0 · Skipped 0 · Scanned 0</div>
+    <div id="recent"></div>
+  </div>
+  <div id="log"></div>
+
+  <div class="warn">Automating LinkedIn is against its User Agreement and can get an account restricted. Use sparingly.</div>
+  <script src="popup.js"></script>
+</body>
+</html>
